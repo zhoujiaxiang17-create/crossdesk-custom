@@ -343,6 +343,7 @@ jobs:
       - name: Build APKs
         working-directory: apps/android
         run: |
+          chmod +x ./gradlew
           ./gradlew --no-daemon --stacktrace \
             -PcrossdeskVersionName="${ANDROID_VERSION_NAME}" \
             -PcrossdeskVersionCode="${ANDROID_VERSION_CODE}" \

@@ -274,7 +274,7 @@ class GuiRuntime : protected gui_detail::GuiState {
     DisplayResolutionChange change;
     uint64_t epoch;
   };
-  std::mutex display_resolution_commands_mutex_;
+  mutable std::mutex display_resolution_commands_mutex_;
   std::deque<PendingDisplayResolution> display_resolution_commands_;
   struct InitialDisplayResolutions {
     std::weak_ptr<PeerEventHandler> source;
